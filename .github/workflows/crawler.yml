@@ -34,9 +34,8 @@ on:
 
   workflow_dispatch:
 
-concurrency:
-  group: crawler-${{ github.ref_name }}
-  cancel-in-progress: true
+# 自定义：移除并发组，避免 GitHub Actions 0-job 僵尸 run 占用并发组阻塞后续运行
+# Custom: removed concurrency group to avoid zombie 0-job runs blocking future runs
 
 permissions:
   contents: read
